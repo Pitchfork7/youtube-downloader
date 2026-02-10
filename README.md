@@ -1,2 +1,2 @@
 # youtube-downloader
-Download YouTube videos
+Download YouTube videos in terminal
