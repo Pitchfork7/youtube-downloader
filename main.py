@@ -14,6 +14,7 @@ if y == "y":
     set1 = True
   elif set1 == "n":
     set1 = False
+    yt.streams.get_audio_only().download(mp3=True)
   else:
     print("not a valid response")
 
@@ -22,14 +23,16 @@ if y == "y":
   set2 = input("file type(mp4/mp3)> ")
   if set2 == "mp4":
     set2 = "mp4"
+    yt.streams.filter(progressive=set1, file_extension='mp4').order_by('resolution').desc().first().download()
   elif set2 == "mp3":
     set2 = "mp3"
+    yt.streams.get_audio_only().download(mp3=True)
   else:
     print("not a valid response")
 
   #download video
 
-yt.streams.filter(progressive=True, file_extension='mp4').order_by('resolution').desc().first().download()
+
 
 elif y == "n":
   try:
